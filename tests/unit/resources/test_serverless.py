@@ -825,7 +825,7 @@ class TestServerlessResourceDeployment:
 
     @pytest.fixture
     def deployment_response(self):
-        """Mock deployment response from RunPod API."""
+        """Mock deployment response from Runpod API."""
         return {
             "id": "endpoint-123",
             "name": "test-serverless",
@@ -3425,7 +3425,7 @@ class TestServerlessRunsyncTimeout:
 class TestInstanceIdsFalseDrift:
     """Regression tests for instanceIds=[] vs None causing false drift on GPU endpoints.
 
-    The RunPod API may return instanceIds=[] for GPU endpoints that were deployed
+    The Runpod API may return instanceIds=[] for GPU endpoints that were deployed
     without any instanceIds restriction. Locally the user never sets instanceIds,
     so it stays None. Without normalization, exclude_none=True removes None but
     keeps [] — producing a different hash and triggering a spurious update (new

@@ -1,7 +1,7 @@
 """
 Tests for CpuLoadBalancerSlsResource CPU-specific functionality.
 
-Ensures CPU load balancers exclude GPU-specific fields from RunPod API payloads
+Ensures CPU load balancers exclude GPU-specific fields from Runpod API payloads
 and override GPU defaults to CPU-appropriate values.
 """
 
@@ -324,7 +324,7 @@ class TestCpuLoadBalancerIntegration:
     """Integration tests for CPU load balancer deployment payloads."""
 
     def test_deployment_payload_structure_is_valid(self):
-        """Test deployment payload has correct structure for RunPod API."""
+        """Test deployment payload has correct structure for Runpod API."""
         lb = CpuLoadBalancerSlsResource(
             name="prod-api",
             imageName="myapp/api:v1",

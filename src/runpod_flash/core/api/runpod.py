@@ -1034,7 +1034,7 @@ async def _delete_endpoint_idempotent(
         # If it doesn't exist, treat as successfully removed (already deleted).
         try:
             if not await client.endpoint_exists(endpoint_id):
-                log.debug(f"endpoint {endpoint_id} no longer exists on RunPod")
+                log.debug(f"endpoint {endpoint_id} no longer exists on Runpod")
                 return True
         except Exception as check_error:
             log.warning(

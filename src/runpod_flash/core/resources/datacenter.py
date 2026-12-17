@@ -2,7 +2,7 @@ from enum import Enum
 
 
 class DataCenter(str, Enum):
-    """Enum representing available RunPod data centers.
+    """Enum representing available Runpod data centers.
 
     NOTE: these are only datacenters with storage support, and S3 API support.
     """

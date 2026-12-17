@@ -15,7 +15,7 @@ logger = logging.getLogger(__name__)
 class StateManagerClient:
     """GraphQL client for State Manager manifest persistence.
 
-    The State Manager persists manifest state via RunPod GraphQL API,
+    The State Manager persists manifest state via Runpod GraphQL API,
     providing reconciliation capabilities for the load-balanced endpoint
     to track deployed resources across boots.
 

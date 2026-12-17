@@ -1,5 +1,5 @@
 """
-LoadBalancerSlsResource - Resource type for RunPod Load-Balanced Serverless endpoints.
+LoadBalancerSlsResource - Resource type for Runpod Load-Balanced Serverless endpoints.
 
 Load-balanced endpoints expose HTTP servers directly to clients without the queue-based
 processing model of standard serverless endpoints. They're ideal for REST APIs, webhooks,
@@ -29,7 +29,7 @@ log = logging.getLogger(__name__)
 
 class LoadBalancerSlsResource(ServerlessResource):
     """
-    Resource configuration for RunPod Load-Balanced Serverless endpoints.
+    Resource configuration for Runpod Load-Balanced Serverless endpoints.
 
     Load-balanced endpoints expose HTTP servers directly, making them suitable for:
     - REST APIs
@@ -124,7 +124,7 @@ class LoadBalancerSlsResource(ServerlessResource):
 
         Deployment flow:
         1. Validate LB configuration
-        2. Call parent deploy (creates endpoint in RunPod)
+        2. Call parent deploy (creates endpoint in Runpod)
         3. Return deployed resource immediately
 
         Returns:
@@ -147,7 +147,7 @@ class LoadBalancerSlsResource(ServerlessResource):
             # serverless), the worker must NOT see it — otherwise it triggers
             # artifact unpacking which doesn't exist for live endpoints.
 
-            # Call parent deploy (creates endpoint via RunPod API)
+            # Call parent deploy (creates endpoint via Runpod API)
             log.debug(f"Deploying LB endpoint: {self.name}")
             deployed = await super()._do_deploy()
 
@@ -159,7 +159,7 @@ class LoadBalancerSlsResource(ServerlessResource):
             raise
 
     async def is_deployed(self) -> bool:
-        """Check if this endpoint exists in the user's RunPod account.
+        """Check if this endpoint exists in the user's Runpod account.
 
         Returns:
             True if the endpoint exists, False otherwise
@@ -215,7 +215,7 @@ class CpuLoadBalancerSlsResource(CpuEndpointMixin, LoadBalancerSlsResource):
     instanceIds: Optional[List[CpuInstanceType]] = [CpuInstanceType.CPU3G_2_8]
 
     # CPU endpoints exclude GPU-specific fields from API payload
-    # This prevents the RunPod GraphQL API from rejecting CPU endpoints with GPU-specific fields
+    # This prevents the Runpod GraphQL API from rejecting CPU endpoints with GPU-specific fields
     _input_only = {
         "id",
         "cudaVersions",

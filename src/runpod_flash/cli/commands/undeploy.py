@@ -1,4 +1,4 @@
-"""Undeploy command for managing RunPod serverless endpoints."""
+"""Undeploy command for managing Runpod serverless endpoints."""
 
 from __future__ import annotations
 
@@ -134,7 +134,7 @@ def undeploy_command(
         False, "--force", "-f", help="Force operation without confirmation prompts"
     ),
 ):
-    """Undeploy (delete) RunPod serverless endpoints.
+    """Undeploy (delete) Runpod serverless endpoints.
 
     Examples:
 

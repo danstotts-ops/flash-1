@@ -1103,6 +1103,6 @@ class TestDeployCommandApiKeyError:
                 result = runner.invoke(app, ["deploy"])
 
         assert result.exit_code == 1
-        assert "No RunPod API key found" in result.output
+        assert "No Runpod API key found" in result.output
         # Should NOT show "Deploy failed:" prefix (that's the generic handler)
         assert "Deploy failed:" not in result.output

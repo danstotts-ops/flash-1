@@ -110,7 +110,7 @@ class CpuServerlessEndpoint(CpuEndpointMixin, ServerlessEndpoint):
     """
 
     # CPU endpoints don't use GPU-specific fields, so exclude them from API payload
-    # This prevents the RunPod GraphQL API from rejecting CPU endpoints with GPU-specific fields
+    # This prevents the Runpod GraphQL API from rejecting CPU endpoints with GPU-specific fields
     # Note: instanceIds is NOT in _input_only, so it will be sent to the API
     _input_only = {
         "id",

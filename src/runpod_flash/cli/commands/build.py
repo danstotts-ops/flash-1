@@ -148,8 +148,8 @@ ENSUREPIP_TIMEOUT_SECONDS = 30
 # Timeout for version checks (should be instant)
 VERSION_CHECK_TIMEOUT_SECONDS = 5
 
-# RunPod Serverless platform specifications
-# RunPod serverless runs on x86_64 Linux, regardless of build platform
+# Runpod Serverless platform specifications
+# Runpod serverless runs on x86_64 Linux, regardless of build platform
 # Support multiple manylinux versions (newer versions are backward compatible)
 RUNPOD_PLATFORMS = [
     "manylinux_2_28_x86_64",  # glibc 2.28+ (newest, for Python 3.13+)
@@ -558,7 +558,7 @@ def run_build(
     if size_mb > MAX_TARBALL_SIZE_MB:
         print_error(
             console,
-            f"Archive exceeds RunPod limit "
+            f"Archive exceeds Runpod limit "
             f"({size_mb:.1f} MB / {MAX_TARBALL_SIZE_MB} MB)",
         )
         console.print(
@@ -919,7 +919,7 @@ def install_dependencies(
     Install dependencies to build directory using pip or uv pip.
 
     Installs packages for Linux x86_64 platform to ensure compatibility with
-    RunPod serverless, regardless of the build platform (macOS, Windows, Linux).
+    Runpod serverless, regardless of the build platform (macOS, Windows, Linux).
 
     Auto-installation behavior:
     - If standard pip is not available, it will be automatically installed via ensurepip
@@ -1034,7 +1034,7 @@ def install_dependencies(
             target_python_version,
         )
 
-    # Build pip command with platform-specific flags for RunPod serverless
+    # Build pip command with platform-specific flags for Runpod serverless
     cmd = pip_cmd + [
         "install",
         "--target",

@@ -35,7 +35,7 @@ class TestRunpodAPIKeyError:
         error_message = str(error)
 
         assert "RUNPOD_API_KEY" in error_message
-        assert "No RunPod API key found" in error_message
+        assert "No Runpod API key found" in error_message
 
     def test_custom_error_message(self):
         """Test that custom error messages can be provided."""

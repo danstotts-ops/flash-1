@@ -319,7 +319,7 @@ class TestAppsDelete:
             if call.args
         )
         assert "mystery" in printed
-        assert "remove it from the RunPod console" in printed
+        assert "remove it from the Runpod console" in printed
 
     @patch("runpod_flash.cli.commands.apps.FlashApp.from_name", new_callable=AsyncMock)
     @patch("runpod_flash.cli.commands.apps.FlashApp.delete", new_callable=AsyncMock)

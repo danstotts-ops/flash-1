@@ -282,7 +282,7 @@ async def _cancel_job(
 def _handle_sentinel_response(data: Dict[str, Any]) -> Any:
     """extract the result from a sentinel response or raise on failure.
 
-    expects a RunPod runsync response with at least a "status" key.
+    expects a Runpod runsync response with at least a "status" key.
     raises RuntimeError on FAILED status, error fields, or unexpected
     response shapes.
     """

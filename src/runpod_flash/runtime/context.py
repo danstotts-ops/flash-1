@@ -4,15 +4,15 @@ import os
 
 
 def is_deployed_container() -> bool:
-    """Check if running in a deployed RunPod container.
+    """Check if running in a deployed Runpod container.
 
     A deployed container is identified by:
-    - RUNPOD_ENDPOINT_ID is set (RunPod sets this for serverless endpoints)
-    - OR RUNPOD_POD_ID is set (RunPod sets this for pods)
+    - RUNPOD_ENDPOINT_ID is set (Runpod sets this for serverless endpoints)
+    - OR RUNPOD_POD_ID is set (Runpod sets this for pods)
     - BUT NOT when FLASH_IS_LIVE_PROVISIONING is true (explicit local dev mode)
 
     The FLASH_IS_LIVE_PROVISIONING flag allows local development with on-demand
-    provisioning even when RunPod environment variables are present (e.g., from
+    provisioning even when Runpod environment variables are present (e.g., from
     testing or previous deployments).
 
     Returns:

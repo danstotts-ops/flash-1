@@ -291,7 +291,7 @@ async def reconcile_and_provision_resources(
         except asyncio.TimeoutError:
             raise RuntimeError(
                 "Resource provisioning timed out after 10 minutes. "
-                "Check RunPod dashboard for partial deployments."
+                "Check Runpod dashboard for partial deployments."
             )
         except Exception as e:
             log.error(f"Provisioning failed: {e}")

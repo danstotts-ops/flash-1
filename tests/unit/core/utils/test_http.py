@@ -1,4 +1,4 @@
-"""Tests for HTTP utilities for RunPod API communication."""
+"""Tests for HTTP utilities for Runpod API communication."""
 
 import requests
 from runpod_flash.core.utils.http import (

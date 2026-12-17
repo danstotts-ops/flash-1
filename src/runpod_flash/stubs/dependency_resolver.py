@@ -333,7 +333,7 @@ def generate_stub_code(dep: RemoteDependency) -> str:
 
     The stub preserves the original function's parameter names so callers
     can use ``await funcB(payload)`` naturally.  Inside the stub, arguments
-    are serialized with cloudpickle and sent via aiohttp to the RunPod
+    are serialized with cloudpickle and sent via aiohttp to the Runpod
     runsync endpoint.
 
     Args:

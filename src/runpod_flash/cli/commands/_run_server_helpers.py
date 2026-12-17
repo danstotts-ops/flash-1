@@ -36,7 +36,7 @@ def _map_body_to_params(func, body):
 
 
 def make_wrapped_model(name: str, inner_model: type) -> type:
-    """Wrap a Pydantic model in an 'input' envelope for RunPod API consistency."""
+    """Wrap a Pydantic model in an 'input' envelope for Runpod API consistency."""
     return create_model(name, input=(inner_model, ...))
 
 
@@ -75,7 +75,7 @@ async def call_with_body(func, body):
     """Call func with body kwargs, handling Pydantic models and dicts.
 
     Rejects empty Pydantic model input (no fields explicitly set via
-    model_fields_set) to match RunPod platform behavior.  Plain dict
+    model_fields_set) to match Runpod platform behavior.  Plain dict
     bodies bypass this check since they originate from LB local routes
     where zero-param functions legitimately receive empty input.
 
@@ -88,7 +88,7 @@ async def call_with_body(func, body):
         raise HTTPException(
             status_code=422,
             detail=(
-                "Empty or null input. RunPod serverless requires at least one "
+                "Empty or null input. Runpod serverless requires at least one "
                 "field in the input dict. Use explicit values or pass null for "
                 'optional parameters, e.g. {"input": {"param_name": null}}.'
             ),

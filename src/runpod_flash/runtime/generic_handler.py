@@ -1,4 +1,4 @@
-"""Generic RunPod serverless handler factory for Flash."""
+"""Generic Runpod serverless handler factory for Flash."""
 
 import asyncio
 import inspect
@@ -60,7 +60,7 @@ def deserialize_arguments(job_input: Dict[str, Any]) -> tuple[list, dict]:
     """Deserialize function arguments from job input.
 
     Args:
-        job_input: Input dict from RunPod job with 'args' and 'kwargs' keys
+        job_input: Input dict from Runpod job with 'args' and 'kwargs' keys
 
     Returns:
         Tuple of (args list, kwargs dict) deserialized from cloudpickle
@@ -124,7 +124,7 @@ def execute_function(
 
 
 def create_handler(function_registry: Dict[str, Callable]) -> Callable:
-    """Create a RunPod serverless handler with given function registry.
+    """Create a Runpod serverless handler with given function registry.
 
     This factory function creates a handler that:
     1. Deserializes function arguments from cloudpickle + base64
@@ -161,7 +161,7 @@ def create_handler(function_registry: Dict[str, Callable]) -> Callable:
         """RunPod serverless handler.
 
         Args:
-            job: RunPod job dict with 'input' key
+            job: Runpod job dict with 'input' key
 
         Returns:
             Response dict with 'success', 'result'/'error' keys
@@ -231,7 +231,7 @@ def create_deployed_handler(func: Callable) -> Callable:
     Unlike create_handler() (used by flash run / local dev), this handler:
     - Serves a single function per endpoint
     - Expects plain JSON kwargs in job["input"]
-    - Returns plain JSON (RunPod handles response wrapping)
+    - Returns plain JSON (Runpod handles response wrapping)
 
     Args:
         func: The function this endpoint serves.
@@ -246,7 +246,7 @@ def create_deployed_handler(func: Callable) -> Callable:
             return {
                 "success": False,
                 "error": (
-                    "Empty or null input. RunPod serverless requires at least "
+                    "Empty or null input. Runpod serverless requires at least "
                     "one field in the input dict. Use explicit values or pass "
                     'null for optional parameters, e.g. {"input": {"param_name": null}}.'
                 ),

@@ -54,10 +54,10 @@ async def lifespan(app: FastAPI):
 app = create_lb_handler(ROUTE_REGISTRY, include_execute={include_execute}, lifespan=lifespan)
 
 
-# Health check endpoint (required for RunPod load-balancer endpoints)
+# Health check endpoint (required for Runpod load-balancer endpoints)
 @app.get("/ping")
 def ping():
-    """Health check endpoint for RunPod load-balancer.
+    """Health check endpoint for Runpod load-balancer.
 
     Returns:
         dict: Status response

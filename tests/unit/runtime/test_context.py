@@ -31,12 +31,12 @@ class TestIsDeployedContainer:
             assert is_deployed_container() is True
 
     def test_local_development_no_env_vars(self):
-        """Should return False when no RunPod env vars are set."""
+        """Should return False when no Runpod env vars are set."""
         with patch.dict(os.environ, {}, clear=True):
             assert is_deployed_container() is False
 
     def test_local_development_empty_env_vars(self):
-        """Should return False when RunPod env vars are empty."""
+        """Should return False when Runpod env vars are empty."""
         with patch.dict(
             os.environ, {"RUNPOD_ENDPOINT_ID": "", "RUNPOD_POD_ID": ""}, clear=True
         ):
@@ -66,7 +66,7 @@ class TestIsDeployedContainer:
             assert is_deployed_container() is False
 
     def test_live_provisioning_overrides_both_ids(self):
-        """FLASH_IS_LIVE_PROVISIONING=true should override both RunPod IDs."""
+        """FLASH_IS_LIVE_PROVISIONING=true should override both Runpod IDs."""
         with patch.dict(
             os.environ,
             {
@@ -118,7 +118,7 @@ class TestIsLocalDevelopment:
     """Tests for is_local_development function."""
 
     def test_local_no_env_vars(self):
-        """Should return True when no RunPod env vars are set."""
+        """Should return True when no Runpod env vars are set."""
         with patch.dict(os.environ, {}, clear=True):
             assert is_local_development() is True
 
@@ -146,7 +146,7 @@ class TestIsLocalDevelopment:
                 assert is_local_development() == (not is_deployed_container())
 
     def test_local_with_live_provisioning(self):
-        """Should return True when FLASH_IS_LIVE_PROVISIONING=true even with RunPod IDs."""
+        """Should return True when FLASH_IS_LIVE_PROVISIONING=true even with Runpod IDs."""
         with patch.dict(
             os.environ,
             {

@@ -137,7 +137,7 @@ async def delete_flash_app(app_name: str):
                 name = endpoint["name"] or "(unnamed)"
                 console.print(
                     f"  endpoint [bold]{name}[/bold] has no id in environment "
-                    f"'{endpoint['env']}'; remove it from the RunPod console"
+                    f"'{endpoint['env']}'; remove it from the Runpod console"
                 )
         raise typer.Exit(1)
 

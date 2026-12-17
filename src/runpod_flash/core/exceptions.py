@@ -29,7 +29,7 @@ class RunpodAPIKeyError(Exception):
             Formatted error message with actionable steps.
         """
         return (
-            "No RunPod API key found. Set one with:\n"
+            "No Runpod API key found. Set one with:\n"
             "\n"
             "  flash login                              # interactive setup\n"
             "                 or\n"

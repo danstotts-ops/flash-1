@@ -234,7 +234,7 @@ class NetworkVolume(DeployableResource):
         """
         raise NotImplementedError(
             f"{self.__class__.__name__} undeploy is not yet supported. "
-            "Network volumes must be manually deleted via RunPod UI or API."
+            "Network volumes must be manually deleted via Runpod UI or API."
         )
 
     async def _do_undeploy(self) -> bool:
@@ -249,5 +249,5 @@ class NetworkVolume(DeployableResource):
         """
         raise NotImplementedError(
             f"{self.__class__.__name__} undeploy is not yet supported. "
-            "Network volumes must be manually deleted via RunPod UI or API."
+            "Network volumes must be manually deleted via Runpod UI or API."
         )

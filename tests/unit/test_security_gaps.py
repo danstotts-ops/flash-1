@@ -22,9 +22,9 @@ class TestCloudpickleDeserializationSafety:
     and trust boundaries are enforced.
 
     Cloudpickle (like pickle) can execute arbitrary code during deserialization.
-    Flash accepts serialized results from RunPod API responses. The security
+    Flash accepts serialized results from Runpod API responses. The security
     model relies on:
-    1. Only deserializing from authenticated RunPod endpoints
+    1. Only deserializing from authenticated Runpod endpoints
     2. TLS transport (HTTPS) preventing MITM payload injection
     3. The SensitiveDataFilter preventing key leakage that could allow
        an attacker to impersonate the API
@@ -37,7 +37,7 @@ class TestCloudpickleDeserializationSafety:
 
         This verifies the attack surface exists without actually executing an
         exploit. The security model relies on only deserializing from
-        authenticated RunPod endpoints over TLS, not on pickle being safe.
+        authenticated Runpod endpoints over TLS, not on pickle being safe.
         """
 
         class Exploit:
@@ -59,14 +59,14 @@ class TestCloudpickleDeserializationSafety:
 
     def test_deserialization_only_from_api_response(self):
         """Verify that stub deserialization only processes data from
-        authenticated RunPod API endpoints, not arbitrary sources.
+        authenticated Runpod API endpoints, not arbitrary sources.
 
         LiveServerlessStub.handle_response() only runs on FunctionResponse
-        objects returned from RunPod endpoint.run()/runsync().
+        objects returned from Runpod endpoint.run()/runsync().
         """
         from runpod_flash.stubs.live_serverless import LiveServerlessStub
 
-        # Stub requires a deployed server (RunPod endpoint)
+        # Stub requires a deployed server (Runpod endpoint)
         stub = LiveServerlessStub.__new__(LiveServerlessStub)
 
         # handle_response rejects invalid input structure

@@ -78,7 +78,7 @@ class TestLiveLoadBalancer:
         """Test LiveLoadBalancer serializes correctly for GraphQL deployment."""
         lb = LiveLoadBalancer(name="data_processor")
 
-        # Generate payload as would be sent to RunPod
+        # Generate payload as would be sent to Runpod
         payload = lb.model_dump(exclude=lb._input_only, exclude_none=True, mode="json")
 
         # Template must be in payload (not imageName since that's in _input_only)
@@ -147,7 +147,7 @@ class TestTemplateSerializationRoundtrip:
             env={"API_KEY": "secret123"},
         )
 
-        # Simulate what gets sent to RunPod
+        # Simulate what gets sent to Runpod
         payload = lb.model_dump(exclude=lb._input_only, exclude_none=True, mode="json")
 
         # Verify GraphQL payload has template
@@ -246,7 +246,7 @@ class TestCpuLiveLoadBalancer:
         """Test CpuLiveLoadBalancer serializes correctly for GraphQL deployment."""
         lb = CpuLiveLoadBalancer(name="data_processor")
 
-        # Generate payload as would be sent to RunPod
+        # Generate payload as would be sent to Runpod
         payload = lb.model_dump(exclude=lb._input_only, exclude_none=True, mode="json")
 
         # Template must be in payload (not imageName since that's in _input_only)

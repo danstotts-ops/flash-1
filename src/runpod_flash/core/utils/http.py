@@ -1,4 +1,4 @@
-"""HTTP utilities for RunPod API communication."""
+"""HTTP utilities for Runpod API communication."""
 
 from typing import Optional, Union
 
@@ -40,7 +40,7 @@ def get_authenticated_httpx_client(
     timeout: Optional[float] = None,
     api_key_override: Union[Optional[str], object] = _UNSET,
 ) -> httpx.AsyncClient:
-    """Create httpx AsyncClient with RunPod authentication and User-Agent.
+    """Create httpx AsyncClient with Runpod authentication and User-Agent.
 
     Automatically includes:
     - User-Agent header identifying flash client and version
@@ -48,7 +48,7 @@ def get_authenticated_httpx_client(
     - Authorization header if an api key is available
 
     This provides a centralized place to manage authentication headers for
-    all RunPod HTTP requests, avoiding repetitive manual header addition.
+    all Runpod HTTP requests, avoiding repetitive manual header addition.
 
     Args:
         timeout: Request timeout in seconds. Defaults to 30.0.
@@ -87,7 +87,7 @@ def get_authenticated_httpx_client(
 def get_authenticated_requests_session(
     api_key_override: Union[Optional[str], object] = _UNSET,
 ) -> requests.Session:
-    """Create requests Session with RunPod authentication and User-Agent.
+    """Create requests Session with Runpod authentication and User-Agent.
 
     Automatically includes:
     - User-Agent header identifying flash client and version
@@ -95,7 +95,7 @@ def get_authenticated_requests_session(
     - Authorization header if an api key is available
 
     Provides a centralized place to manage authentication headers for
-    synchronous RunPod HTTP requests.
+    synchronous Runpod HTTP requests.
 
     Args:
         api_key_override: Optional API key to use instead of RUNPOD_API_KEY env var.
@@ -136,7 +136,7 @@ def get_authenticated_aiohttp_session(
     api_key_override: Union[Optional[str], object] = _UNSET,
     use_threaded_resolver: bool = True,
 ) -> ClientSession:
-    """Create aiohttp ClientSession with RunPod authentication and User-Agent.
+    """Create aiohttp ClientSession with Runpod authentication and User-Agent.
 
     Automatically includes:
     - User-Agent header identifying flash client and version

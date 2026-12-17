@@ -547,7 +547,7 @@ class ServerlessResource(DeployableResource):
         # instanceIds=[] (API response) and instanceIds=None (user default) are
         # semantically identical — normalize both to absent so they don't cause
         # false drift on GPU endpoints where instanceIds is always None locally
-        # but the RunPod API may return [] after deployment.
+        # but the Runpod API may return [] after deployment.
         if not config_dict.get("instanceIds"):
             config_dict.pop("instanceIds", None)
 
@@ -825,7 +825,7 @@ class ServerlessResource(DeployableResource):
                 return False
 
             # During flash run, skip the health check. Newly-created endpoints
-            # can fail health checks due to RunPod propagation delay — the
+            # can fail health checks due to Runpod propagation delay — the
             # endpoint exists but the health API hasn't registered it yet.
             # Trusting the cached ID is correct here; actual failures surface
             # on the first real run/runsync call.
@@ -851,7 +851,7 @@ class ServerlessResource(DeployableResource):
         exclude_fields = set(self._input_only or set())
         exclude_fields.discard("flashEnvironmentId")
         # When templateId is already set, exclude template from the payload.
-        # RunPod rejects requests that contain both fields simultaneously.
+        # Runpod rejects requests that contain both fields simultaneously.
         # Both can coexist after deploy mutates config (sets templateId while
         # template remains from initialization) — templateId takes precedence.
         if self.templateId:
